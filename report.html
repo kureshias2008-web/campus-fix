@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Report a campus issue using CampusFix.">
+  <meta name="theme-color" content="#030341">
+  <title>Report a Problem | CampusFix</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .report-page {
+      min-height: 100vh;
+      padding: 50px 20px;
+      background: #030341;
+      box-sizing: border-box;
+    }
+    .report-container {
+      max-width: 850px;
+      margin: auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 10px 35px rgba(0,0,0,.08);
+    }
+    .report-container h1 { color: #2454d6; margin-bottom: 10px; }
+    .report-container > p { color: #666; margin-bottom: 30px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d8dce8;
+      border-radius: 12px;
+      font-size: 15px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    .form-group textarea { min-height: 130px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: 2px solid #2454d6;
+      outline-offset: 1px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #2454d6;
+      color: #fff;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #173fae; }
+    .submit-btn:disabled { opacity: .65; cursor: wait; }
+    .photo-box {
+      border: 2px dashed #b9c5e8;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      background: #fafbff;
+    }
+    #photoPreview {
+      display: none;
+      max-width: 100%;
+      max-height: 220px;
+      margin: 15px auto 0;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .success-box, .error-box {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+    }
+    .success-box { background: #eaf8ee; border: 1px solid #a9ddb7; }
+    .error-box { background: #fff0f0; border: 1px solid #e8b5b5; color: #a32222; }
+    .ticket-id { font-size: 25px; font-weight: bold; color: #2454d6; }
+    .small-note { margin: 10px 0 0; font-size: 13px; color: #666; }
+    @media (max-width: 600px) {
+      .report-page { padding: 22px 12px; }
+      .report-container { padding: 22px 17px; border-radius: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="report-page">
+    <section class="report-container" aria-labelledby="reportHeading">
+      <h1 id="reportHeading">🛠️ Report a Campus Problem</h1>
+      <p>Tell us about the problem and help make your campus better.</p>
+
+      <form id="complaintForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name"
+                 maxlength="80" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Room / Location</label>
+          <input type="text" id="location" name="location"
+                 placeholder="Example: Computer Lab 2 / Room 105"
+                 maxlength="120" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Problem Category</label>
+          <input type="text" id="category" name="category" list="categoryOptions"
+                 placeholder="Select or type a category" maxlength="60" required>
+          <datalist id="categoryOptions">
+            <option value="Computer / Laptop"></option>
+            <option value="Electricity"></option>
+            <option value="Fan / AC"></option>
+            <option value="Furniture"></option>
+            <option value="Water"></option>
+            <option value="Washroom"></option>
+            <option value="Cleanliness"></option>
+            <option value="Internet / Wi-Fi"></option>
+            <option value="Projector"></option>
+            <option value="Library"></option>
+            <option value="Security"></option>
+            <option value="Other"></option>
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Describe the Problem</label>
+          <textarea id="description" name="description"
+                    placeholder="Explain the problem..." maxlength="1500" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Upload Problem Photo (optional)</label>
+          <div class="photo-box">
+            <p>📷 Select a photo of the problem</p>
+            <input type="file" id="photo" name="photo" accept="image/*">
+            <img id="photoPreview" alt="Selected problem photo preview">
+            <p class="small-note">Photo is kept on this device only in this version. Do not upload sensitive images.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">🚀 Submit Complaint</button>
+      </form>
+
+      <div class="success-box" id="successBox" role="status" aria-live="polite">
+        <h2>✅ Complaint Submitted!</h2>
+        <p>Your complaint has been registered successfully.</p>
+        <p>Your Ticket ID is:</p>
+        <div class="ticket-id" id="ticketId"></div>
+        <p>Save this Ticket ID to track your complaint.</p>
+        <p class="small-note">Your ticket has been saved online. Keep the Ticket ID safe.</p>
+      </div>
+
+      <div class="error-box" id="errorBox" role="alert"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { db } from "./js/firebase.js";
+    import {
+      collection, addDoc, getDocs, query, where, limit
+    } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+    const form = document.getElementById("complaintForm");
+    const photoInput = document.getElementById("photo");
+    const photoPreview = document.getElementById("photoPreview");
+    const submitBtn = document.getElementById("submitBtn");
+    const successBox = document.getElementById("successBox");
+    const errorBox = document.getElementById("errorBox");
+
+    // Show a preview of the selected photo.
+    let previewUrl = null;
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files?.[0];
+
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+
+      if (!file) {
+        photoPreview.removeAttribute("src");
+        photoPreview.style.display = "none";
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        photoInput.value = "";
+        showError("Please select a valid image file.");
+        return;
+      }
+
+      if (file.size > 700 * 1024) {
+        photoInput.value = "";
+        photoPreview.style.display = "none";
+        showError("Please choose an image smaller than 700 KB. You can also submit without a photo.");
+        return;
+      }
+
+      clearError();
+      previewUrl = URL.createObjectURL(file);
+      photoPreview.src = previewUrl;
+      photoPreview.style.display = "block";
+    });
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = "block";
+    }
+
+    function clearError() {
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
+    }
+
+    function generateTicketId() {
+      // The Firestore check below prevents using an ID that already exists.
+      return "CF" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    async function createUniqueTicketId() {
+      for (let attempt = 0; attempt < 10; attempt++) {
+        const candidate = generateTicketId();
+        const ticketQuery = query(
+          collection(db, "complaints"),
+          where("id", "==", candidate),
+          limit(1)
+        );
+        const result = await getDocs(ticketQuery);
+        if (result.empty) return candidate;
+      }
+      throw new Error("Could not generate a unique ticket number. Please try again.");
+    }
+
+    function convertToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("The selected photo could not be read."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Celebration animation after a complaint is successfully saved online.
+    function startFireworks() {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      Object.assign(canvas.style, {
+        position: "fixed",
+        inset: "0",
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        zIndex: "99999"
+      });
+      document.body.appendChild(canvas);
+
+      const resizeCanvas = () => {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeCanvas();
+
+      const particles = [];
+      const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4dabf7", "#c77dff", "#ffffff"];
+
+      function burst(x, y) {
+        for (let i = 0; i < 55; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5 + 2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 85 + Math.random() * 25,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      burst(window.innerWidth * 0.25, window.innerHeight * 0.3);
+      burst(window.innerWidth * 0.75, window.innerHeight * 0.3);
+      burst(window.innerWidth * 0.5, window.innerHeight * 0.2);
+
+      function animate() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.life--;
+
+          ctx.globalAlpha = Math.max(0, p.life / 100);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        ctx.globalAlpha = 1;
+        if (particles.length) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.remove();
+        }
+      }
+      animate();
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearError();
+      successBox.style.display = "none";
+
+      const name = document.getElementById("name").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const category = document.getElementById("category").value.trim();
+      const description = document.getElementById("description").value.trim();
+      const photoFile = photoInput.files?.[0];
+
+      if (!name || !location || !category || !description) {
+        showError("Please fill in all required fields.");
+        return;
+      }
+
+      if (photoFile && (!photoFile.type.startsWith("image/") || photoFile.size > 700 * 1024)) {
+        showError("Please choose a valid image smaller than 700 KB, or remove the photo.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const ticketID = await createUniqueTicketId();
+
+        // The image preview is available on this device, but the image itself
+        // is not uploaded to Firestore or shared with other devices.
+        const photoData = photoFile ? await convertToBase64(photoFile) : "";
+
+        const complaint = {
+          id: ticketID,
+          name,
+          location,
+          category,
+          description,
+          status: "Pending",
+          assignedTo: "",
+          createdAt: new Date().toLocaleString()
+        };
+
+        // Save to Firestore first so the ticket is only shown after online save succeeds.
+        await addDoc(collection(db, "complaints"), complaint);
+
+        // Keep the optional photo and a local copy on the submitting device.
+        try {
+          const saved = JSON.parse(localStorage.getItem("campusfixComplaints") || "[]");
+          const safeSaved = Array.isArray(saved) ? saved : [];
+          safeSaved.push({ ...complaint, photo: photoData });
+          localStorage.setItem("campusfixComplaints", JSON.stringify(safeSaved));
+        } catch (storageError) {
+          console.warn("Local photo copy could not be saved:", storageError);
+        }
+
+        document.getElementById("ticketId").textContent = ticketID;
+        successBox.style.display = "block";
+        form.reset();
+        photoPreview.removeAttribute("src");
+        photoPreview.style.display = "none";
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+
+        startFireworks();
+        successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (error) {
+        console.error("Complaint submission failed:", error);
+        showError(
+          "Your complaint could not be saved online. Please check your internet connection and try again. If the problem continues, contact the CampusFix administrator."
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "🚀 Submit Complaint";
+      }
+    });
+  </script>
+</body>
+</html>
