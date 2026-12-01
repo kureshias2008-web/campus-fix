@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Track your college complaint status using your CampusFix ticket ID.">
+
+    <title>Track Complaint | CampusFix</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .track-page {
+            min-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .track-card {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .track-card h1 {
+            margin-bottom: 10px;
+        }
+
+        .track-card p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .track-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .track-input:focus {
+            border-color: #5b5be7;
+        }
+
+        .track-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #5b5be7;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .track-btn:hover {
+            opacity: 0.9;
+        }
+
+        .track-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .complaint-result {
+            display: none;
+            margin-top: 30px;
+            text-align: left;
+            border-top: 1px solid #eee;
+            padding-top: 25px;
+        }
+
+        .complaint-result h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .detail {
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .status.in-progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status.resolved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .error-message {
+            display: none;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .track-card {
+                padding: 25px 18px;
+            }
+
+            .track-page {
+                padding: 35px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">CampusFix</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="report.html">Report a Problem</a></li>
+                <li><a href="track.html">Track Complaint</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="admin.html">Admin Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Track Complaint -->
+    <main class="track-page">
+
+        <div class="track-card">
+
+            <h1>Track Your Complaint</h1>
+
+            <p>
+                Enter your Complaint / Ticket ID to check the current status.
+            </p>
+
+            <input
+                type="text"
+                id="ticketId"
+                class="track-input"
+                placeholder="Example: CF1025"
+                maxlength="20"
+                autocomplete="off"
+                aria-label="Enter your complaint ticket ID"
+            >
+
+            <button
+                type="button"
+                id="trackButton"
+                class="track-btn"
+            >
+                Track Complaint
+            </button>
+
+            <div
+                id="errorMessage"
+                class="error-message"
+                role="alert"
+            ></div>
+
+            <div
+                id="successMessage"
+                class="success-message"
+                role="status"
+            ></div>
+
+            <!-- Complaint Result -->
+            <div id="complaintResult" class="complaint-result">
+
+                <h2>Complaint Details</h2>
+
+                <div class="detail">
+                    <strong>Ticket ID</strong>
+                    <span id="resultId"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Name</strong>
+                    <span id="resultName"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Location</strong>
+                    <span id="resultLocation"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Category</strong>
+                    <span id="resultCategory"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Description</strong>
+                    <span id="resultDescription"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Assigned To</strong>
+                    <span id="resultAssigned">Not Assigned</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Submitted On</strong>
+                    <span id="resultDate"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Status</strong>
+                    <span id="resultStatus" class="status"></span>
+                </div>
+
+            </div>
+
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Firebase Tracking -->
+    <script type="module">
+
+        import {
+            db,
+            collection,
+            query,
+            where,
+            getDocs
+        } from "./js/firebase.js";
+
+        const ticketInput = document.getElementById("ticketId");
+        const trackButton = document.getElementById("trackButton");
+
+        const result = document.getElementById("complaintResult");
+        const error = document.getElementById("errorMessage");
+        const success = document.getElementById("successMessage");
+
+        function showError(message) {
+            error.textContent = message;
+            error.style.display = "block";
+            success.style.display = "none";
+        }
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Not Available";
+            }
+
+            let date;
+
+            if (dateValue && typeof dateValue.toDate === "function") {
+                date = dateValue.toDate();
+            } else if (typeof dateValue === "number") {
+                date = new Date(dateValue);
+            } else {
+                date = new Date(dateValue);
+            }
+
+            if (isNaN(date.getTime())) {
+                return String(dateValue);
+            }
+
+            return date.toLocaleString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
+        async function trackComplaint() {
+
+            const ticketId = ticketInput.value
+                .trim()
+                .toUpperCase();
+
+            result.style.display = "none";
+            error.style.display = "none";
+            success.style.display = "none";
+
+            if (!ticketId) {
+                showError("Please enter your Ticket ID.");
+                ticketInput.focus();
+                return;
+            }
+
+            trackButton.disabled = true;
+            trackButton.textContent = "Searching...";
+
+            try {
+
+                const complaintsRef = collection(db, "complaints");
+
+                const q = query(
+                    complaintsRef,
+                    where("id", "==", ticketId)
+                );
+
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    showError(
+                        "Complaint not found. Please check your Ticket ID."
+                    );
+                    return;
+                }
+
+                const complaint = querySnapshot.docs[0].data();
+
+                document.getElementById("resultId").textContent =
+                    complaint.id || ticketId;
+
+                document.getElementById("resultName").textContent =
+                    complaint.name || "Not Available";
+
+                document.getElementById("resultLocation").textContent =
+                    complaint.location || "Not Available";
+
+                document.getElementById("resultCategory").textContent =
+                    complaint.category || "Not Available";
+
+                document.getElementById("resultDescription").textContent =
+                    complaint.description || "Not Available";
+
+                document.getElementById("resultAssigned").textContent =
+                    complaint.assignedTo || "Not Assigned";
+
+                document.getElementById("resultDate").textContent =
+                    formatDate(complaint.createdAt);
+
+                const statusElement =
+                    document.getElementById("resultStatus");
+
+                const status = complaint.status || "Pending";
+
+                statusElement.textContent = status;
+                statusElement.className = "status";
+
+                if (status.toLowerCase() === "resolved") {
+                    statusElement.classList.add("resolved");
+                } else if (status.toLowerCase() === "in progress") {
+                    statusElement.classList.add("in-progress");
+                }
+
+                result.style.display = "block";
+
+                success.textContent = "Complaint found successfully!";
+                success.style.display = "block";
+
+            } catch (err) {
+
+                console.error("Tracking error:", err);
+
+                showError(
+                    "Unable to track your complaint. Please check your internet connection and try again."
+                );
+
+            } finally {
+
+                trackButton.disabled = false;
+                trackButton.textContent = "Track Complaint";
+
+            }
+        }
+
+        trackButton.addEventListener("click", trackComplaint);
+
+        ticketInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                trackComplaint();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
