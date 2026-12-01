@@ -1,0 +1,1316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CampusFix</title>
+
+    <meta name="description"
+        content="CampusFix administrator dashboard for managing college complaints.">
+
+    <meta name="theme-color" content="#10243A">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f3f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-page {
+            padding: 25px 20px 45px;
+            min-height: 80vh;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .admin-nav {
+            background: #10243a;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .admin-nav .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .admin-nav .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .admin-nav a:hover {
+            color: #5eead4;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .admin-header h1 {
+            color: #10243a;
+            margin-bottom: 7px;
+        }
+
+        .admin-header p {
+            color: #64748b;
+        }
+
+        .logout-btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 9px;
+            background: #dc4444;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #bd3030;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e8edf4;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #10243a;
+        }
+
+        .analytics-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+
+        .chart-card,
+        .complaints-box {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e8edf4;
+        }
+
+        .chart-card h2,
+        .complaints-box h2 {
+            color: #10243a;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .chart-row {
+            margin-bottom: 18px;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .chart-bar-bg {
+            width: 100%;
+            height: 11px;
+            background: #e9eef5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            background: #0d9488;
+            transition: width 0.4s ease;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe2ea;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #0d9488;
+        }
+
+        .complaint-card {
+            border: 1px solid #e5eaf0;
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+
+        .complaint-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .ticket {
+            color: #0d9488;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .status-select {
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #dbe2ea;
+            background: white;
+            max-width: 100%;
+        }
+
+        .complaint-info {
+            margin-top: 12px;
+            line-height: 1.9;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-info strong {
+            color: #10243a;
+        }
+
+        .complaint-photo {
+            width: 100%;
+            max-width: 350px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid #e5eaf0;
+            display: block;
+        }
+
+        .delete-btn {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #dc4444;
+            color: white;
+            cursor: pointer;
+        }
+
+        .no-complaints {
+            text-align: center;
+            color: #64748b;
+            padding: 30px 10px;
+        }
+
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #10243a, #172f50);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #10243a;
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #dbe2ea;
+            border-radius: 9px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #0d9488;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #0d9488;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #087c73;
+        }
+
+        .login-error {
+            display: none;
+            color: #dc2626;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .dashboard-message {
+            padding: 18px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            color: #475569;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+        }
+
+        @media (max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .analytics-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-card .number {
+                font-size: 25px;
+            }
+
+            .admin-page {
+                padding: 20px 12px;
+            }
+
+            .chart-card,
+            .complaints-box {
+                padding: 17px;
+            }
+
+            .admin-nav .nav-links {
+                gap: 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ADMIN LOGIN -->
+    <div class="login-overlay" id="loginOverlay">
+
+        <div class="login-box">
+
+            <h2>🔐 Admin Login</h2>
+
+            <p>Login to access the CampusFix dashboard</p>
+
+            <input
+                type="email"
+                id="adminUsername"
+                class="login-input"
+                placeholder="Admin Email"
+                autocomplete="username"
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                class="login-input"
+                placeholder="Password"
+                autocomplete="current-password"
+            >
+
+            <button
+                class="login-btn"
+                id="loginButton"
+                type="button"
+            >
+                Login
+            </button>
+
+            <div class="login-error" id="loginError" role="alert">
+                Invalid email or password.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN NAVIGATION -->
+    <header id="adminHeader" style="display:none;">
+
+        <nav class="admin-nav">
+
+            <div class="logo">🎓 CampusFix</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="report.html">Report Problem</a></li>
+                <li><a href="track.html">Track Complaint</a></li>
+                <li><a href="admin.html">Admin Dashboard</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <main class="admin-page" id="adminDashboard" style="display:none;">
+
+        <div class="admin-container">
+
+            <!-- HEADER -->
+            <div class="admin-header">
+
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage and resolve college complaints.</p>
+                </div>
+
+                <button
+                    class="logout-btn"
+                    id="logoutButton"
+                    type="button"
+                >
+                    🚪 Logout
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Complaints</h3>
+                    <div class="number" id="totalCount">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <div class="number" id="pendingCount">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>In Progress</h3>
+                    <div class="number" id="progressCount">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolved</h3>
+                    <div class="number" id="resolvedCount">0</div>
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section class="analytics-section">
+
+                <div class="chart-card">
+
+                    <h2>📊 Complaint Status</h2>
+
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span>Pending</span>
+                            <span id="pendingPercent">0%</span>
+                        </div>
+
+                        <div class="chart-bar-bg">
+                            <div class="chart-bar" id="pendingBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span>In Progress</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+
+                        <div class="chart-bar-bg">
+                            <div class="chart-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span>Resolved</span>
+                            <span id="resolvedPercent">0%</span>
+                        </div>
+
+                        <div class="chart-bar-bg">
+                            <div class="chart-bar" id="resolvedBar"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h2>📁 Complaint Categories</h2>
+
+                    <div id="categoryAnalytics">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALL COMPLAINTS -->
+            <section class="complaints-box">
+
+                <h2>All Complaints</h2>
+
+                <input
+                    type="search"
+                    id="searchBox"
+                    class="search-box"
+                    placeholder="Search by Ticket ID, name, location or category..."
+                >
+
+                <div id="complaintsList">
+                    <div class="dashboard-message">
+                        Loading complaints...
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 CampusFix • College Problem Reporting System</p>
+    </footer>
+
+
+    <!-- FIREBASE AND DASHBOARD SCRIPT -->
+    <script type="module">
+
+        import { app, db } from "./js/firebase.js";
+
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+
+        import {
+            collection,
+            getDocs,
+            doc,
+            updateDoc,
+            deleteDoc
+        } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+
+        const auth = getAuth(app);
+
+        const loginOverlay = document.getElementById("loginOverlay");
+        const dashboard = document.getElementById("adminDashboard");
+        const adminHeader = document.getElementById("adminHeader");
+        const loginError = document.getElementById("loginError");
+        const complaintsList = document.getElementById("complaintsList");
+
+        let allComplaints = [];
+        let dashboardLoading = false;
+
+
+        // SAFE TEXT ELEMENT
+        function createText(tag, value) {
+            const element = document.createElement(tag);
+            element.textContent = value ?? "";
+            return element;
+        }
+
+
+        // SHOW LOGIN
+        function showLogin() {
+
+            loginOverlay.style.display = "flex";
+            dashboard.style.display = "none";
+            adminHeader.style.display = "none";
+
+            document.getElementById("adminUsername").value = "";
+            document.getElementById("adminPassword").value = "";
+
+            loginError.style.display = "none";
+        }
+
+
+        // SHOW DASHBOARD
+        async function showDashboard() {
+
+            loginOverlay.style.display = "none";
+            dashboard.style.display = "block";
+            adminHeader.style.display = "block";
+
+            await displayComplaints();
+        }
+
+
+        // ADMIN LOGIN
+        async function adminLogin() {
+
+            const email = document.getElementById("adminUsername").value.trim();
+            const password = document.getElementById("adminPassword").value;
+
+            if (!email || !password) {
+                loginError.textContent = "Please enter your email and password.";
+                loginError.style.display = "block";
+                return;
+            }
+
+            const button = document.getElementById("loginButton");
+
+            button.disabled = true;
+            button.textContent = "Logging in...";
+            loginError.style.display = "none";
+
+            try {
+
+                await signInWithEmailAndPassword(auth, email, password);
+
+            } catch (error) {
+
+                console.error("Login error:", error);
+
+                loginError.textContent = "Invalid email or password.";
+                loginError.style.display = "block";
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Login";
+
+            }
+        }
+
+
+        // ADMIN LOGOUT
+        async function adminLogout() {
+
+            try {
+
+                await signOut(auth);
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+                alert("Unable to logout. Please try again.");
+
+            }
+        }
+
+
+        // FIREBASE AUTH STATE
+        onAuthStateChanged(auth, async (user) => {
+
+            if (user) {
+
+                await showDashboard();
+
+            } else {
+
+                allComplaints = [];
+                showLogin();
+
+            }
+
+        });
+
+
+        // GET COMPLAINTS FROM FIRESTORE
+        async function getComplaints() {
+
+            const complaintsRef = collection(db, "complaints");
+            const querySnapshot = await getDocs(complaintsRef);
+
+            const complaints = [];
+
+            querySnapshot.forEach((document) => {
+
+                complaints.push({
+                    firestoreId: document.id,
+                    ...document.data()
+                });
+
+            });
+
+
+            // LOCAL PHOTO FALLBACK
+            const localComplaints = JSON.parse(
+                localStorage.getItem("campusfixComplaints") || "[]"
+            );
+
+            return complaints.map((complaint) => {
+
+                const localComplaint = localComplaints.find(
+                    item => item.id === complaint.id
+                );
+
+                return {
+                    ...complaint,
+                    photo: complaint.photo || localComplaint?.photo || ""
+                };
+
+            });
+
+        }
+
+
+        // UPDATE STATISTICS
+        function updateStatistics(complaints) {
+
+            document.getElementById("totalCount").textContent =
+                complaints.length;
+
+            document.getElementById("pendingCount").textContent =
+                complaints.filter(item => item.status === "Pending").length;
+
+            document.getElementById("progressCount").textContent =
+                complaints.filter(item => item.status === "In Progress").length;
+
+            document.getElementById("resolvedCount").textContent =
+                complaints.filter(item => item.status === "Resolved").length;
+
+        }
+
+
+        // UPDATE ANALYTICS
+        function updateAnalytics(complaints) {
+
+            const total = complaints.length;
+
+            const pending = complaints.filter(
+                item => item.status === "Pending"
+            ).length;
+
+            const progress = complaints.filter(
+                item => item.status === "In Progress"
+            ).length;
+
+            const resolved = complaints.filter(
+                item => item.status === "Resolved"
+            ).length;
+
+
+            const pendingPercent = total ? Math.round(pending / total * 100) : 0;
+            const progressPercent = total ? Math.round(progress / total * 100) : 0;
+            const resolvedPercent = total ? Math.round(resolved / total * 100) : 0;
+
+
+            document.getElementById("pendingPercent").textContent =
+                pendingPercent + "%";
+
+            document.getElementById("progressPercent").textContent =
+                progressPercent + "%";
+
+            document.getElementById("resolvedPercent").textContent =
+                resolvedPercent + "%";
+
+
+            document.getElementById("pendingBar").style.width =
+                pendingPercent + "%";
+
+            document.getElementById("progressBar").style.width =
+                progressPercent + "%";
+
+            document.getElementById("resolvedBar").style.width =
+                resolvedPercent + "%";
+
+
+            // CATEGORY ANALYTICS
+            const categories = {};
+
+            complaints.forEach(item => {
+
+                const category = item.category || "Other";
+
+                categories[category] = (categories[category] || 0) + 1;
+
+            });
+
+
+            const categoryBox = document.getElementById("categoryAnalytics");
+
+            categoryBox.replaceChildren();
+
+            const categoryNames = Object.keys(categories);
+
+            if (categoryNames.length === 0) {
+
+                categoryBox.appendChild(
+                    createText("p", "No category data available.")
+                );
+
+                return;
+            }
+
+
+            categoryNames.forEach(category => {
+
+                const row = document.createElement("div");
+                row.className = "chart-row";
+
+                const label = document.createElement("div");
+                label.className = "chart-label";
+
+                label.appendChild(createText("span", category));
+                label.appendChild(createText("span", categories[category]));
+
+                const background = document.createElement("div");
+                background.className = "chart-bar-bg";
+
+                const bar = document.createElement("div");
+                bar.className = "chart-bar";
+
+                bar.style.width =
+                    Math.round(categories[category] / total * 100) + "%";
+
+                background.appendChild(bar);
+
+                row.appendChild(label);
+                row.appendChild(background);
+
+                categoryBox.appendChild(row);
+
+            });
+
+        }
+
+
+        // FORMAT DATE
+        function formatDate(value) {
+
+            if (!value) return "Not available";
+
+            try {
+
+                const date = typeof value.toDate === "function"
+                    ? value.toDate()
+                    : new Date(value);
+
+                if (Number.isNaN(date.getTime())) {
+                    return String(value);
+                }
+
+                return date.toLocaleString();
+
+            } catch {
+
+                return String(value);
+
+            }
+        }
+
+
+        // DISPLAY COMPLAINTS
+        async function displayComplaints() {
+
+            if (!auth.currentUser || dashboardLoading) return;
+
+            dashboardLoading = true;
+
+            complaintsList.replaceChildren();
+
+            complaintsList.appendChild(
+                createText("p", "Loading complaints...")
+            );
+
+            try {
+
+                allComplaints = await getComplaints();
+
+                updateStatistics(allComplaints);
+                updateAnalytics(allComplaints);
+
+                renderFilteredComplaints();
+
+            } catch (error) {
+
+                console.error("Error loading complaints:", error);
+
+                complaintsList.replaceChildren();
+
+                const message = createText(
+                    "div",
+                    "Unable to load complaints. Please check your Firebase connection and database permissions."
+                );
+
+                message.className = "dashboard-message";
+
+                complaintsList.appendChild(message);
+
+            } finally {
+
+                dashboardLoading = false;
+
+            }
+        }
+
+
+        // SEARCH AND FILTER COMPLAINTS
+        function renderFilteredComplaints() {
+
+            const search = document.getElementById("searchBox")
+                .value.trim().toLowerCase();
+
+            const filtered = allComplaints.filter(item => {
+
+                return [
+                    item.id,
+                    item.name,
+                    item.location,
+                    item.category
+                ].some(value =>
+                    String(value || "").toLowerCase().includes(search)
+                );
+
+            });
+
+
+            complaintsList.replaceChildren();
+
+
+            if (filtered.length === 0) {
+
+                const message = createText(
+                    "div",
+                    "No complaints found."
+                );
+
+                message.className = "no-complaints";
+
+                complaintsList.appendChild(message);
+                return;
+
+            }
+
+
+            filtered.forEach(complaint => {
+
+                const card = document.createElement("article");
+                card.className = "complaint-card";
+
+
+                // TOP SECTION
+                const top = document.createElement("div");
+                top.className = "complaint-top";
+
+                const ticket = createText(
+                    "div",
+                    complaint.id || "No Ticket ID"
+                );
+
+                ticket.className = "ticket";
+
+
+                const status = document.createElement("select");
+                status.className = "status-select";
+                status.setAttribute("aria-label", "Complaint status");
+
+                ["Pending", "In Progress", "Resolved"].forEach(value => {
+
+                    const option = createText("option", value);
+                    option.value = value;
+
+                    if (complaint.status === value) {
+                        option.selected = true;
+                    }
+
+                    status.appendChild(option);
+
+                });
+
+
+                status.addEventListener("change", () => {
+                    updateStatus(complaint.id, status.value);
+                });
+
+
+                top.appendChild(ticket);
+                top.appendChild(status);
+
+                card.appendChild(top);
+
+
+                // PHOTO
+                if (complaint.photo) {
+
+                    const photoTitle = createText("strong", "Uploaded Photo:");
+
+                    const image = document.createElement("img");
+
+                    image.src = complaint.photo;
+                    image.alt = "Complaint uploaded photo";
+                    image.className = "complaint-photo";
+                    image.loading = "lazy";
+
+                    card.appendChild(photoTitle);
+                    card.appendChild(image);
+
+                }
+
+
+                // INFORMATION
+                const info = document.createElement("div");
+                info.className = "complaint-info";
+
+
+                function addInfo(label, value) {
+
+                    const line = document.createElement("div");
+
+                    const strong = createText("strong", label + ": ");
+
+                    line.appendChild(strong);
+                    line.appendChild(
+                        document.createTextNode(String(value || "Not provided"))
+                    );
+
+                    info.appendChild(line);
+
+                }
+
+
+                addInfo("Name", complaint.name);
+                addInfo("Location", complaint.location);
+                addInfo("Category", complaint.category);
+
+
+                // ASSIGNMENT
+                const assignmentLine = document.createElement("div");
+
+                const assignmentTitle = createText(
+                    "strong",
+                    "Assigned To: "
+                );
+
+                const assignment = document.createElement("select");
+                assignment.className = "status-select";
+                assignment.setAttribute("aria-label", "Assign department");
+
+                const departments = [
+                    "",
+                    "IT / Computer Department",
+                    "Electrical Department",
+                    "Maintenance",
+                    "Cleaning Staff",
+                    "Security",
+                    "Library Staff",
+                    "Other"
+                ];
+
+                departments.forEach(value => {
+
+                    const option = createText(
+                        "option",
+                        value || "Not Assigned"
+                    );
+
+                    option.value = value;
+
+                    if ((complaint.assignedTo || "") === value) {
+                        option.selected = true;
+                    }
+
+                    assignment.appendChild(option);
+
+                });
+
+
+                assignment.addEventListener("change", () => {
+                    updateAssignment(complaint.id, assignment.value);
+                });
+
+
+                assignmentLine.appendChild(assignmentTitle);
+                assignmentLine.appendChild(assignment);
+
+                info.appendChild(assignmentLine);
+
+
+                addInfo("Description", complaint.description);
+                addInfo("Submitted", formatDate(complaint.createdAt));
+
+
+                // DELETE RESOLVED COMPLAINT
+                if (complaint.status === "Resolved") {
+
+                    const deleteButton = createText(
+                        "button",
+                        "🗑️ Delete Complaint"
+                    );
+
+                    deleteButton.type = "button";
+                    deleteButton.className = "delete-btn";
+
+                    deleteButton.addEventListener("click", () => {
+                        deleteComplaint(complaint.id);
+                    });
+
+                    info.appendChild(deleteButton);
+
+                }
+
+
+                card.appendChild(info);
+                complaintsList.appendChild(card);
+
+            });
+
+        }
+
+
+        // UPDATE STATUS
+        async function updateStatus(ticketID, newStatus) {
+
+            try {
+
+                const complaint = allComplaints.find(
+                    item => item.id === ticketID
+                );
+
+                if (!complaint) {
+                    alert("Complaint not found.");
+                    return;
+                }
+
+                const complaintRef = doc(
+                    db,
+                    "complaints",
+                    complaint.firestoreId
+                );
+
+                await updateDoc(complaintRef, {
+                    status: newStatus
+                });
+
+                alert("Status updated successfully!");
+
+                await displayComplaints();
+
+            } catch (error) {
+
+                console.error("Status update error:", error);
+
+                alert("Could not update status. Check database permissions.");
+
+            }
+
+        }
+
+
+        // UPDATE ASSIGNMENT
+        async function updateAssignment(ticketID, newAssignment) {
+
+            try {
+
+                const complaint = allComplaints.find(
+                    item => item.id === ticketID
+                );
+
+                if (!complaint) {
+                    alert("Complaint not found.");
+                    return;
+                }
+
+                const complaintRef = doc(
+                    db,
+                    "complaints",
+                    complaint.firestoreId
+                );
+
+                await updateDoc(complaintRef, {
+                    assignedTo: newAssignment
+                });
+
+                alert("Assignment updated successfully!");
+
+                await displayComplaints();
+
+            } catch (error) {
+
+                console.error("Assignment update error:", error);
+
+                alert("Could not update assignment.");
+
+            }
+
+        }
+
+
+        // DELETE COMPLAINT
+        async function deleteComplaint(ticketID) {
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this complaint?"
+            );
+
+            if (!confirmed) return;
+
+            try {
+
+                const complaint = allComplaints.find(
+                    item => item.id === ticketID
+                );
+
+                if (!complaint) {
+                    alert("Complaint not found.");
+                    return;
+                }
+
+                const complaintRef = doc(
+                    db,
+                    "complaints",
+                    complaint.firestoreId
+                );
+
+                await deleteDoc(complaintRef);
+
+                alert("Complaint deleted successfully!");
+
+                await displayComplaints();
+
+            } catch (error) {
+
+                console.error("Delete error:", error);
+
+                alert("Could not delete complaint.");
+
+            }
+
+        }
+
+
+        // BUTTON EVENTS
+        document.getElementById("loginButton")
+            .addEventListener("click", adminLogin);
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", adminLogout);
+
+        document.getElementById("searchBox")
+            .addEventListener("input", renderFilteredComplaints);
+
+
+        // ENTER KEY LOGIN
+        document.getElementById("adminPassword")
+            .addEventListener("keydown", event => {
+
+                if (event.key === "Enter") {
+                    adminLogin();
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>
